@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DayBook</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+      <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%23D9A54A%22/></svg>">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- //Background star section -->
+    <canvas id="backdrop"></canvas>
+
+    <!-- //main section -->
+    <main id="dashboard" class="screen" aria-hidden="false">
+      <!-- //header greeting section -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="greeting" id="greeting">Good evening</h1>
+          <p class="subgreeting" id="subgreeting">Friday, 10 July · 7:33 PM</p>
+        </div>
+        <button class="icon-btn" id="themeToggle">
+          <svg
+            id="themeIcon"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+      </header>
+
+      <!-- //Clock section -->
+      <section class="clock-section">
+        <div class="clock-wrapper">
+          <svg
+            id="dial"
+            viewBox="0 0 180 180"
+            width="180"
+            height="180"
+            role="img"
+            aria-label="Time of day dial"
+          >
+            <circle
+              cx="90"
+              cy="90"
+              r="82"
+              fill="none"
+              stroke="var(--track)"
+              stroke-width="3"
+            ></circle>
+            <circle
+              id="dialProgress"
+              cx="90"
+              cy="90"
+              r="82"
+              fill="none"
+              stroke="var(--accent-brass)"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-dasharray="515.2"
+              stroke-dashoffset="515.2"
+              transform="rotate(-90 90 90)"
+            ></circle>
+            <text
+              id="dialTime"
+              x="90"
+              y="86"
+              text-anchor="middle"
+              class="dial-time"
+            >
+              3:03
+            </text>
+            <text
+              id="dialLabel"
+              x="90"
+              y="106"
+              text-anchor="middle"
+              class="dial-label"
+            >
+              evening
+            </text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Glance section -->
+      <section class="glance">
+        <div class="glance-item" id="weatherGlance">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M17.5 19a4.5 4.5 0 1 0-1.44-8.76A6 6 0 0 0 5 12.5 4 4 0 0 0 6 20h11.5z"
+            />
+          </svg>
+          <span id="weatherGlanceText">31°C Now</span>
+        </div>
+
+        <div class="glance-item" id="goalsGlance">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="5" />
+            <circle cx="12" cy="12" r="1" />
+          </svg>
+          <span id="goalsGlanceText">0 of 1 Goals</span>
+        </div>
+      </section>
+
+      <!-- main grid plate section -->
+      <section class="grid">
+        <button class="plate" data-target="todo" id="todoPlate">
+          <svg
+            class="plate-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M9 11l3 3 8-8" />
+            <path
+              d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"
+            />
+          </svg>
+          <div class="plate-content">
+            <h3 class="plate-title">Todo List</h3>
+            <p class="plate-status" id="todoStatus">3 Open Tasks</p>
+          </div>
+        </button>
+
+        <button class="plate" data-target="planner">
+          <svg
+            class="plate-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <rect x="3" y="5" width="18" height="16" rx="2" />
+            <path d="M3 10h18M8 3v4M16 3v4" />
+          </svg>
+          <div class="plate-content">
+            <h3 class="plate-title">Daily Planner</h3>
+            <p class="plate-status" id="plannerStatus">0 Slots Filled</p>
+          </div>
+        </button>
+
+        <button class="plate" data-target="pomodoro">
+          <svg
+            class="plate-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="12" cy="13" r="8" />
+            <path d="M12 9v4l3 2M9 2h6" />
+          </svg>
+          <div class="plate-content">
+            <h3 class="plate-title">Pomodoro</h3>
+            <p class="plate-status" id="pomodoroStatus">Ready to Start</p>
+          </div>
+        </button>
+
+        <button class="plate" data-target="goals">
+          <svg
+            class="plate-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="5" />
+            <circle cx="12" cy="12" r="1" />
+          </svg>
+          <div class="plate-content">
+            <h3 class="plate-title">Daily Goals</h3>
+            <p class="plate-status" id="goalsStatus">0 of 1 Done</p>
+          </div>
+        </button>
+
+        <button class="plate" data-target="weather">
+          <svg
+            class="plate-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M17.5 19a4.5 4.5 0 1 0-1.44-8.76A6 6 0 0 0 5 12.5 4 4 0 0 0 6 20h11.5z"
+            />
+          </svg>
+          <div class="plate-content">
+            <h3 class="plate-title">Weather</h3>
+            <p class="plate-status" id="weatherStatus">31°C · Overcast</p>
+          </div>
+        </button>
+
+        <button class="plate" data-target="motivation">
+          <svg
+            class="plate-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M3 21c3-1 3-3 3-3s-3 0-3-3 3-3 3-3-3-1-3-3 3-3 3-3M21 21c-3-1-3-3-3-3s3 0 3-3-3-3-3-3 3-1 3-3-3-3-3-3"
+            />
+          </svg>
+          <div class="plate-content">
+            <h3 class="plate-title">Motivation</h3>
+            <p class="plate-status">Tap for a New Quote</p>
+          </div>
+        </button>
+      </section>
+    </main>
+
+    <!-- <section class="screen active feature" id="todo" aria-hidden="true">
+        <header class="feature-top">
+            <button class="back-btn" data-back aria-label="Back to dashboard">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7" />
+                </svg>
+            </button>
+            <h2>Todo list</h2>
+        </header>
+        <form id="todoForm" class="row-form">
+            <input type="text" id="todoInput" placeholder="Draft the client email" autocomplete="off">
+            <button type="submit">Add</button>
+        </form>
+        <ul class="item-list" id="todoList"></ul>
+        <p class="empty-note" id="todoEmpty">No tasks yet. Add your first one above.</p>
+    </section> -->
+
+    <!-- Todo section  -->
+    <section class="screen feature" id="todo" aria-hidden="true">
+      <div class="feature-top">
+        <button class="back-btn" data-back>
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+
+        <h2>Todo List</h2>
+      </div>
+
+      <form id="todoForm" class="row-form">
+        <input type="text" id="todoInput" placeholder="Add a new task..." />
+        <button type="submit">Add</button>
+      </form>
+
+      <ul class="item-list" id="todoList">
+        <!-- Task -->
+      </ul>
+
+      <p class="empty-note" id="todoEmpty">No tasks yet.</p>
+    </section>
+
+    <!-- planner section -->
+    <section class="screen feature" id="planner" aria-hidden="true">
+      <header class="feature-top">
+        <button class="back-btn" data-back aria-label="Back to dashboard">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <h2>Daily planner</h2>
+      </header>
+      <div class="slot-list" id="plannerList"></div>
+    </section>
+
+    <!-- Pomodoro section -->
+    <section class="screen feature" id="pomodoro" aria-hidden="true">
+      <header class="feature-top">
+        <button class="back-btn" data-back aria-label="Back to dashboard">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <h2>Pomodoro</h2>
+      </header>
+      <p class="session-badge" id="sessionBadge">work session</p>
+      <div class="timer-wrap">
+        <svg
+          viewBox="0 0 200 200"
+          width="220"
+          height="220"
+          role="img"
+          aria-label="Countdown timer"
+        >
+          <circle
+            cx="100"
+            cy="100"
+            r="90"
+            fill="none"
+            stroke="var(--track)"
+            stroke-width="4"
+          ></circle>
+          <circle
+            id="timerRing"
+            cx="100"
+            cy="100"
+            r="90"
+            fill="none"
+            stroke="var(--accent-teal)"
+            stroke-width="4"
+            stroke-linecap="round"
+            stroke-dasharray="565.5"
+            stroke-dashoffset="0"
+            transform="rotate(-90 100 100)"
+          ></circle>
+          <text
+            id="timerText"
+            x="100"
+            y="110"
+            text-anchor="middle"
+            class="timer-text"
+          >
+            25:00
+          </text>
+        </svg>
+      </div>
+      <div class="timer-controls">
+        <button id="timerStartPause" class="primary-btn">Start</button>
+        <button id="timerReset" class="ghost-btn">Reset</button>
+      </div>
+      <div class="session-dots" id="sessionDots"></div>
+    </section>
+
+    
+    <section class="screen feature" id="goals" aria-hidden="true">
+      <header class="feature-top">
+        <button class="back-btn" data-back aria-label="Back to dashboard">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <h2>Daily goals</h2>
+      </header>
+      <form id="goalForm" class="row-form">
+        <input
+          type="text"
+          id="goalInput"
+          placeholder="Finish the pomodoro copy"
+          autocomplete="off"
+        />
+        <button type="submit">Add</button>
+      </form>
+      <p class="progress-line" id="goalProgress">0 of 0 completed</p>
+      <div class="progress-track">
+        <div class="progress-fill" id="goalProgressFill"></div>
+      </div>
+      <ul class="item-list" id="goalList"></ul>
+      <p class="empty-note" id="goalEmpty">
+        No goals yet. What do you want to get done today?
+      </p>
+    </section>
+
+    
+    <section class="screen feature" id="weather" aria-hidden="true">
+      <header class="feature-top">
+        <button class="back-btn" data-back aria-label="Back to dashboard">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <h2>Weather</h2>
+      </header>
+      <div id="weatherBody" class="weather-body">
+        <p class="empty-note">Checking your location…</p>
+      </div>
+      <button id="weatherRetry" class="ghost-btn" style="display: none">
+        Try again
+      </button>
+    </section>
+
+    
+    <section class="screen feature" id="motivation" aria-hidden="true">
+      <header class="feature-top">
+        <button class="back-btn" data-back aria-label="Back to dashboard">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <h2>Motivation</h2>
+      </header>
+      <div class="quote-card">
+        <p class="quote-text" id="quoteText">Loading a quote…</p>
+        <p class="quote-author" id="quoteAuthor"></p>
+      </div>
+      <button id="newQuoteBtn" class="primary-btn">New quote</button>
+    </section>
+
+    <footer class="footer">
+      <p>Designed & Developed by <span>Abhishek</span></p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
